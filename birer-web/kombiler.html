@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kombiler - Birer İkinci El</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <img src="image/logo1.png" alt="Logo" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                    <div>
+                        <h1>Birer İkinci El</h1>
+                        <p>Kombi • Petek • Beyaz Eşya</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Ana Sayfa</a>
+                <a href="urunler.html" class="nav-link">Ürünler</a>
+                <a href="hakkimizda.html" class="nav-link">Hakkımızda</a>
+                <a href="iletisim.html" class="nav-link">İletişim</a>
+            </nav>
+            <div class="auth-controls">
+                <!-- User profile dropdown -->
+                <div class="user-profile" id="userProfile" style="display: none;">
+                    <div class="user-info">
+                        <span class="user-icon">👤</span>
+                        <span class="username" id="usernameDisplay">Ramazan Birer</span>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" id="profileSettings">Profil Düzenle</a>
+                        <a href="#" id="changePassword">Şifre Değiştir</a>
+                        <a href="#" id="businessSettings">İşletme Ayarları</a>
+                        <a href="#" id="logoutLink">Çıkış</a>
+                    </div>
+                </div>
+                <a href="login.html" class="btn btn-primary" id="loginButton">Giriş</a>
+                <button id="logoutBtn" class="btn" type="button" style="display:none;">Çıkış</button>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <section class="products-header">
+        <div class="container">
+            <h1>Kombiler</h1>
+            <p>Sıfır ve ikinci el kombi modelleri - Kaliteli markalar</p>
+            <div class="admin-controls" id="adminControls" style="margin-top: 15px; display: none;">
+                <a href="admin-urun-ekle.html?category=kombi" class="btn btn-primary">➕ Yeni Kombi Ekle</a>
+            </div>
+        </div>
+        <script>
+        let isAdmin = false;
+        document.addEventListener('DOMContentLoaded', async () => {
+            await checkSession();
+            if (isAdmin) { showAdminControls(); }
+        });
+        async function checkSession() {
+            try {
+                const response = await fetch('/api/session');
+                const data = await response.json();
+                isAdmin = data.isAdmin;
+            } catch (error) {}
+        }
+        function showAdminControls() {
+            const adminControls = document.getElementById('adminControls');
+            if (adminControls) { adminControls.style.display = 'block'; }
+        }
+        </script>
+    </section>
+
+    <!-- Filtreleme ve Sıralama Bölümü -->
+    <section class="filter-sort-section">
+        <div class="container">
+            <div class="filter-sort-container">
+                <!-- Sol tarafta filtreleme ve sıralama ikonları -->
+                <div class="filter-icons">
+                    <button class="filter-icon-btn" id="filterBtn" title="Filtrele">
+                        <span class="icon">🔍</span>
+                        <span class="label">Filtrele</span>
+                    </button>
+                    <button class="filter-icon-btn" id="sortBtn" title="Sırala">
+                        <span class="icon">⇅</span>
+                        <span class="label">Sırala</span>
+                    </button>
+                </div>
+                
+                <!-- Sağ tarafta uygula butonu -->
+                <div class="apply-button-container">
+                    <button id="applyFilters" class="btn btn-primary">Uygula</button>
+                </div>
+            </div>
+            
+            <!-- Filtreleme Paneli -->
+            <div class="filter-panel" id="filterPanel">
+                <div class="filter-panel-content">
+                    <div class="filter-grid">
+                        <div class="filter-group">
+                            <label for="filterMarka">Marka</label>
+                            <select id="filterMarka" aria-label="Marka filtresi">
+                                <option value="">Tümü</option>
+                                <option value="Vaillant">Vaillant</option>
+                                <option value="Bosch">Bosch</option>
+                                <option value="Ariston">Ariston</option>
+                                <option value="Baymak">Baymak</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filterTip">Tip</label>
+                            <select id="filterTip" aria-label="Tip filtresi">
+                                <option value="">Tümü</option>
+                                <option value="yoğuşmalı">Yoğuşmalı</option>
+                                <option value="yarı yoğuşmalı">Yarı Yoğuşmalı</option>
+                                <option value="konvansiyonel">Konvansiyonel</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filterMinPrice">Min Fiyat</label>
+                            <input type="number" id="filterMinPrice" placeholder="0" aria-label="Minimum fiyat filtresi">
+                        </div>
+                        <div class="filter-group">
+                            <label for="filterMaxPrice">Max Fiyat</label>
+                            <input type="number" id="filterMaxPrice" placeholder="10000" aria-label="Maksimum fiyat filtresi">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sıralama Paneli -->
+            <div class="sort-panel" id="sortPanel">
+                <div class="sort-panel-content">
+                    <div class="sort-options">
+                        <label>
+                            <input type="radio" name="sortBy" value="price_asc"> Fiyata göre (Artan)
+                        </label>
+                        <label>
+                            <input type="radio" name="sortBy" value="price_desc"> Fiyata göre (Azalan)
+                        </label>
+                        <label>
+                            <input type="radio" name="sortBy" value="name_asc"> İsmi göre (A-Z)
+                        </label>
+                        <label>
+                            <input type="radio" name="sortBy" value="name_desc"> İsmi göre (Z-A)
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <div style="display:flex; justify-content:center; align-items:center; margin-bottom:16px;">
+                <p id="emptyState" style="margin:0; display:none;">Henüz ürün bulunmuyor.</p>
+            </div>
+            <div id="productsGrid" class="products-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;"></div>
+        </div>
+    </section>
+
+    <div id="loginModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h3>Giriş</h3>
+            <form id="loginForm">
+                <input type="text" name="username" placeholder="Kullanıcı Adı" required>
+                <input type="password" name="password" placeholder="Şifre" required>
+                <div style="display:flex; gap:8px; margin-top:8px;">
+                    <button type="submit" class="btn btn-primary">Giriş</button>
+                    <button type="button" id="closeLogin" class="btn">Kapat</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modern Ürün Detay Modal -->
+    <div id="productDetailModal" class="modal" style="display:none;">
+        <div class="modal-content product-detail-modal">
+            <div class="detail-modal-header">
+                <h3 id="detailTitle" class="detail-title">Ürün Detayı</h3>
+                <button id="closeDetail" class="detail-close-btn">&times;</button>
+            </div>
+            <div id="detailContent" class="detail-content"></div>
+        </div>
+    </div>
+
+
+    <!-- Toast Bildirim -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Social Media Section -->
+    <section class="social-media-section">
+        <div class="container">
+            <h3>Sosyal Medya Hesaplarımızı Takip Edin</h3>
+            <div class="large-social-links">
+                <a href="https://www.facebook.com/share/1FRTKyhtbu/" class="large-social-link" target="_blank" rel="noopener noreferrer">
+                    <div class="large-social-icon facebook">f</div>
+                    <div class="large-social-text">Facebook'ta Takip Et</div>
+                </a>
+                <a href="https://www.letgo.com/profil/158567060" class="large-social-link" target="_blank" rel="noopener noreferrer">
+                    <div class="large-social-icon letgo">L</div>
+                    <div class="large-social-text">Letgo'da İncele</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2>Bu Ürünler İçin Önce Bizimle İletişime Geçiniz</h2>
+            <p>Kombi alımından önce uzman ekibimizle görüşmenizi önemle tavsiye ediyoruz. Size en uygun kombi modelini seçmenizde yardımcı olur, evinizin ısıtma ihtiyacına göre doğru kapasitede ürün önerisi sunarız. Ayrıca montaj, bakım ve servis konularında da detaylı bilgi vererek, satın alma sürecinizi kolaylaştırırız. Kaliteli ve uygun fiyatlı kombi seçenekleri için bizimle irtibata geçin.
+            <div class="contact-buttons">
+                <a href="tel:+905353418567" class="btn btn-primary">📞 +90 535 341 85 67</a>
+                <a href="https://wa.me/905353418567?text=Merhaba, kombi ürünleri hakkında bilgi almak istiyorum." class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Birer İkinci El - Sahibi: Ramazan Birer</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <!-- Özel Ürün Düzenleme Modal -->
+    <!-- edit-product-modal.html içeriği buraya ekleniyor -->
+    <div id="editProductModal" class="edit-product-modal">
+        <div class="edit-product-content">
+            <div class="edit-product-header">
+                <h2 id="editModalTitle">Ürün Düzenle</h2>
+                <button id="closeEditModal" class="edit-product-close">&times;</button>
+            </div>
+            <div class="edit-product-header-buttons">
+                <button type="button" class="btn-cancel" onclick="closeEditModal()" style="min-width: 120px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                    <span>İPTAL</span>
+                </button>
+                <button type="button" onclick="submitProductForm();" class="btn-save" style="min-width: 150px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                        <polyline points="7 3 7 8 15 8"></polyline>
+                    </svg>
+                    <span>KAYDET</span>
+                </button>
+            </div>
+            <div class="edit-product-body">
+                <form id="editProductForm" class="edit-product-form">
+                    <div class="form-group">
+                        <label for="productTitle">Ürün Adı *</label>
+                        <input type="text" id="productTitle" name="title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productCategory">Kategori *</label>
+                        <select id="productCategory" name="category" required>
+                            <option value="kombi">Kombi</option>
+                            <option value="petek">Petek</option>
+                            <option value="beyaz-esya">Beyaz Eşya</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productBrand">Marka</label>
+                        <input type="text" id="productBrand" name="marka">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productModel">Model</label>
+                        <input type="text" id="productModel" name="model">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productPrice">Fiyat (₺)</label>
+                        <input type="number" id="productPrice" name="price" step="0.01" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productStock">Stok</label>
+                        <input type="number" id="productStock" name="stock" min="1" value="1">
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="productDescription">Açıklama</label>
+                        <textarea id="productDescription" name="description" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="productImage">Ürün Resmi</label>
+                        <div class="file-input-wrapper">
+                            <span class="file-input-btn">Resim Seç</span>
+                            <input type="file" id="productImage" name="image_file" accept="image/*">
+                        </div>
+                        <div id="imagePreview" class="image-preview empty"></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Özel düzenleme modalı için CSS ve JS dosyaları -->
+    <link rel="stylesheet" href="edit-product-modal.css">
+    <script src="edit-product-modal.js"></script>
+</body>
+</html>

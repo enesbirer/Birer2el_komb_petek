@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim - Birer İkinci El</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Birer İkinci El</h1>
+                <p>Kombi • Petek • Beyaz Eşya</p>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Ana Sayfa</a>
+                <a href="urunler.html" class="nav-link">Ürünler</a>
+                <a href="hakkimizda.html" class="nav-link">Hakkımızda</a>
+                <a href="iletisim.html" class="nav-link active">İletişim</a>
+            </nav>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <section class="products-header">
+        <div class="container">
+            <h1>İletişim</h1>
+            <p>Bizimle iletişime geçin, size yardımcı olalım</p>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 50px;">
+                <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">📞</div>
+                    <h3 style="color: #333; margin-bottom: 15px;">Telefon</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Hemen arayın, anında yanıt alın</p>
+                    <a href="tel:+905353418567" class="btn btn-primary">+90 535 341 85 67</a>
+                </div>
+
+                <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">💬</div>
+                    <h3 style="color: #333; margin-bottom: 15px;">WhatsApp</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Mesaj gönderin, hızlı yanıt alın</p>
+                    <a href="https://wa.me/905353418567" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp Mesaj</a>
+                </div>
+
+                <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">📍</div>
+                    <h3 style="color: #333; margin-bottom: 15px;">Adres</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Darcan Sok., Cumhuriyet Mah.<br>Lüleburgaz, Kırklareli</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Darcan+Sok.+Cumhuriyet+Mah.+Lüleburgaz+Kırklareli" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Haritada Göster</a>
+                </div>
+            </div>
+
+            <!-- Google Maps Embed -->
+            <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); text-align: center;">
+                <h3 style="color: #333; margin-bottom: 25px;">Konum</h3>
+                <div style="background: #f8f9fa; padding: 60px; border-radius: 10px; border: 2px dashed #ddd;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">🗺️</div>
+                    <h4 style="color: #333; margin-bottom: 10px;">Birer İkinci El</h4>
+                    <p style="color: #666; margin-bottom: 20px;">Darcan Sok., Cumhuriyet Mah.<br>Lüleburgaz, Kırklareli</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Darcan+Sok.+Cumhuriyet+Mah.+Lüleburgaz+Kırklareli" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Google Maps'te Aç</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <h2>Hızlı İletişim</h2>
+            <p>Size en uygun iletişim yöntemini seçin</p>
+            <div class="contact-buttons">
+                <a href="tel:+905353418567" class="btn btn-primary">📞 Hemen Ara</a>
+                <a href="https://wa.me/905353418567" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Birer İkinci El - Sahibi: Ramazan Birer</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

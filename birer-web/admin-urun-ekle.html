@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toplu Ürün Ekle - Birer İkinci El</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin-urun-ekle.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <img src="image/logo1.png" alt="Logo" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                    <div>
+                        <h1>Birer İkinci El</h1>
+                        <p>Ürün Yönetim Paneli</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Ana Sayfa</a>
+                <a href="urunler.html" class="nav-link">Ürünler</a>
+                <a href="admin-urun-ekle.html" class="nav-link active">Ürün Ekle</a>
+            </nav>
+            
+            <div class="auth-controls">
+                <div class="user-profile" id="userProfile" style="display: none;">
+                    <div class="user-info">
+                        <span class="user-icon">👤</span>
+                        <span class="username" id="usernameDisplay">Ramazan Birer</span>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" id="logoutLink">Çıkış</a>
+                    </div>
+                </div>
+                <a href="login.html" class="btn btn-primary" id="loginButton">Giriş</a>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="admin-section">
+        <div class="container">
+            <div class="admin-header">
+                <h1>📦 Toplu Ürün Ekleme</h1>
+                <p>Excel tarzı tabloya birden fazla ürün ekleyip toplu kayıt yapabilirsiniz</p>
+            </div>
+
+            <!-- Kontrol Butonları -->
+            <div class="control-buttons">
+                <button class="btn btn-success" onclick="addRow()">➕ Satır Ekle</button>
+                <button class="btn btn-primary" onclick="saveAllProducts()">💾 Tümünü Kaydet</button>
+                <button class="btn btn-secondary" onclick="clearTable()">🗑️ Tabloyu Temizle</button>
+                <button class="btn btn-info" onclick="showExistingProducts()">📋 Mevcut Ürünler</button>
+            </div>
+
+            <!-- Excel Tarzı Tablo -->
+            <div class="table-container">
+                <table class="product-table" id="productTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;">#</th>
+                            <th style="width: 220px;">Ürün Adı *</th>
+                            <th style="width: 150px;">Kategori *</th>
+                            <th style="width: 130px;">Marka</th>
+                            <th style="width: 130px;">Model</th>
+                            <th style="width: 110px;">Fiyat (₺)</th>
+                            <th style="width: 90px;">Stok</th>
+                            <th style="width: 270px;">Açıklama</th>
+                            <th style="width: 150px;">Resim</th>
+                            <th style="width: 70px;">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTableBody">
+                        <!-- Satırlar JavaScript ile eklenecek -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Sonuç Özeti -->
+            <div class="result-summary" id="resultSummary" style="display: none;">
+                <h3>📊 İşlem Sonucu</h3>
+                <div class="summary-stats">
+                    <div class="stat-item success">
+                        <span class="stat-label">Yeni Eklenen:</span>
+                        <span class="stat-value" id="createdCount">0</span>
+                    </div>
+                    <div class="stat-item info">
+                        <span class="stat-label">Stok Güncellenen:</span>
+                        <span class="stat-value" id="updatedCount">0</span>
+                    </div>
+                    <div class="stat-item error">
+                        <span class="stat-label">Hatalı:</span>
+                        <span class="stat-value" id="errorCount">0</span>
+                    </div>
+                </div>
+                <div id="errorDetails" class="error-details"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mevcut Ürünler Modal -->
+    <div id="existingProductsModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 1200px; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h3>📋 Mevcut Ürünler</h3>
+                <button class="close-btn" onclick="closeExistingProductsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="search-box">
+                    <input type="text" id="searchExisting" placeholder="🔍 Ürün ara..." onkeyup="filterExistingProducts()">
+                </div>
+                <div class="existing-products-table-container">
+                    <table class="existing-products-table">
+                        <thead>
+                            <tr>
+                                <th>Ürün Adı</th>
+                                <th>Kategori</th>
+                                <th>Marka</th>
+                                <th>Model</th>
+                                <th>Fiyat</th>
+                                <th>Stok</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="existingProductsBody">
+                            <!-- Ürünler JavaScript ile yüklenecek -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Bildirim -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Birer İkinci El</h3>
+                    <p>Darcan Sok., Cumhuriyet Mah., Lüleburgaz, Kırklareli</p>
+                    <p>📞 +90 535 341 85 67</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Birer İkinci El - Sahibi: Ramazan Birer</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="admin-urun-ekle.js"></script>
+</body>
+</html>

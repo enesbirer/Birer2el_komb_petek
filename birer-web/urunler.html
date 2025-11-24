@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürünler - Birer İkinci El</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <img src="image/logo1.png" alt="Logo" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                    <div>
+                        <h1>Birer İkinci El</h1>
+                        <p>Kombi • Petek • Beyaz Eşya</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Ana Sayfa</a>
+                <a href="urunler.html" class="nav-link active">Ürünler</a>
+                <a href="hakkimizda.html" class="nav-link">Hakkımızda</a>
+                <a href="iletisim.html" class="nav-link">İletişim</a>
+            </nav>
+            <div class="auth-controls">
+                <!-- Kullanıcı profil dropdown -->
+                <div class="user-profile" id="userProfile" style="display: none;">
+                    <div class="user-info">
+                        <span class="user-icon">👤</span>
+                        <span class="username" id="usernameDisplay">Ramazan Birer</span>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" id="logoutLink">Çıkış</a>
+                    </div>
+                </div>
+                <a href="login.html" class="btn btn-primary" id="loginButton">Giriş</a>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <section class="products-header">
+        <div class="container">
+            <h1>Ürünlerimiz</h1>
+            <p>Sıfır ve ikinci el kombi, petek ve beyaz eşya ürünlerimizi keşfedin</p>
+        </div>
+    </section>
+
+    <!-- Kategori Seçimi -->
+    <section class="categories">
+        <div class="container">
+            <div class="category-grid">
+                <a href="kombiler.html" class="category-card">
+                    <div class="category-icon">
+                        <img src="image/kombi.png" alt="Kombi" style="width: 80px; height: 80px; border-radius: 10px; object-fit: cover;">
+                    </div>
+                    <h3>Kombiler</h3>
+                    <p>Sıfır ve ikinci el kombi modelleri. Farklı marka ve kapasitelerde kombilerimiz mevcuttur.</p>
+                    <div class="product-tags">
+                        <span class="tag">Vaillant</span>
+                        <span class="tag">Bosch</span>
+                        <span class="tag">Ariston</span>
+                        <span class="tag">Baymak</span>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+                
+                <a href="petekler.html" class="category-card">
+                    <div class="category-icon">
+                        <img src="image/petek.png" alt="Petek" style="width: 80px; height: 80px; border-radius: 10px; object-fit: cover;">
+                    </div>
+                    <h3>Petekler</h3>
+                    <p>Her boyutta ve tipte petek çeşitleri. Dayanıklı ve kaliteli petekler.</p>
+                    <div class="product-tags">
+                        <span class="tag">Panel Petek</span>
+                        <span class="tag">Döküm Petek</span>
+                        <span class="tag">Çilik Panel</span>
+                        <span class="tag">Alüminyum</span>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+                
+                <a href="beyaz-esya.html" class="category-card">
+                    <div class="category-icon">
+                        <img src="image/beyazesya.png" alt="Beyaz Eşya" style="width: 80px; height: 80px; border-radius: 10px; object-fit: cover;">
+                    </div>
+                    <h3>Beyaz Eşya</h3>
+                    <p>Kaliteli ve garantili beyaz eşya ürünleri. Test edilmiş ve temizlenmiş.</p>
+                    <div class="product-tags">
+                        <span class="tag">Buzdolabı</span>
+                        <span class="tag">Çamaşır Makinesi</span>
+                        <span class="tag">Bulaşık Makinesi</span>
+                        <span class="tag">Fırın</span>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Toplu Ürün Ekleme Butonu -->
+    <section class="admin-actions" style="padding: 20px 0;">
+        <div class="container">
+            <div style="display: flex; justify-content: center; align-items: center;">
+                <button id="addProductBtn" class="btn btn-primary" style="display: none; padding: 15px 30px; font-size: 1.1rem;">
+                    📦 Toplu Ürün Ekle
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tüm Ürünler Listesi -->
+    <section class="all-products-section">
+        <div class="container">
+            
+            <div id="allProductsGrid" class="ecommerce-products-grid">
+                <!-- Ürünler buraya dinamik olarak yüklenecek -->
+            </div>
+            
+            <div id="allProductsEmpty" class="empty-state">
+                <div class="empty-icon">📦</div>
+                <h3>Henüz ürün bulunmuyor</h3>
+                <p>Aradığınız kriterlere uygun ürün bulunamadı. Filtreleri değiştirmeyi deneyin.</p>
+            </div>
+            
+            <div class="contact-section">
+                <h3>Ürün bulamadınız mı?</h3>
+                <p>Size özel ürünler için bizimle iletişime geçin</p>
+                <div class="contact-buttons">
+                    <a href="tel:+905353418567" class="btn btn-primary">
+                        <span class="btn-icon">📞</span>
+                        +90 535 341 85 67
+                    </a>
+                    <a href="https://wa.me/905353418567" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                        <span class="btn-icon">💬</span>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Birer İkinci El - Sahibi: Ramazan Birer</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="urunler.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!-- Özel Ürün Düzenleme Modal -->
+<div id="editProductModal" class="edit-product-modal">
+    <div class="edit-product-content">
+        <div class="edit-product-header">
+            <h2 id="editModalTitle">Ürün Düzenle</h2>
+            <button id="closeEditModal" class="edit-product-close">&times;</button>
+        </div>
+        <div class="edit-product-body">
+            <form id="editProductForm" class="edit-product-form">
+                <div class="form-group">
+                    <label for="productTitle">Ürün Adı *</label>
+                    <input type="text" id="productTitle" name="title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productCategory">Kategori *</label>
+                    <select id="productCategory" name="category" required>
+                        <option value="kombi">Kombi</option>
+                        <option value="petek">Petek</option>
+                        <option value="beyaz-esya">Beyaz Eşya</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productBrand">Marka</label>
+                    <input type="text" id="productBrand" name="marka">
+                </div>
+                
+                <div class="form-group">
+                    <label for="productModel">Model</label>
+                    <input type="text" id="productModel" name="model">
+                </div>
+                
+                <div class="form-group">
+                    <label for="productPrice">Fiyat (₺)</label>
+                    <input type="number" id="productPrice" name="price" step="0.01" min="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="productStock">Stok</label>
+                    <input type="number" id="productStock" name="stock" min="1" value="1">
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="productDescription">Açıklama</label>
+                    <textarea id="productDescription" name="description" rows="4"></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="productImage">Ürün Resmi</label>
+                    <div class="file-input-wrapper">
+                        <span class="file-input-btn">Resim Seç</span>
+                        <input type="file" id="productImage" name="image_file" accept="image/*">
+                    </div>
+                    <div id="imagePreview" class="image-preview empty"></div>
+                </div>
+            </form>
+        </div>
+        <div class="edit-product-footer">
+            <button type="button" class="btn-cancel" onclick="closeEditModal()">İptal</button>
+            <button type="submit" form="editProductForm" class="btn-save">
+                <span>Kaydet</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birer İkinci El - Kombi, Petek ve Beyaz Eşya</title>
+    <meta name="description" content="Sıfır ve ikinci el kombi, petek ve beyaz eşyaları değerinde alım-satım yapıyoruz.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <img src="image/logo1.png" alt="Logo" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                    <div>
+                        <h1>Birer İkinci El</h1>
+                        <p>Kombi • Petek • Beyaz Eşya</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-link active">Ana Sayfa</a>
+                <a href="urunler.html" class="nav-link">Ürünler</a>
+                <a href="hakkimizda.html" class="nav-link">Hakkımızda</a>
+                <a href="iletisim.html" class="nav-link">İletişim</a>
+            </nav>
+            
+            <div class="auth-controls">
+                <!-- User profile dropdown -->
+                <div class="user-profile" id="userProfile" style="display: none;">
+                    <div class="user-info" id="userProfileToggle">
+                        <span class="user-icon">👤</span>
+                        <span class="username" id="usernameDisplay">Ramazan Birer</span>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" id="profileSettings">Profil Düzenle</a>
+                        <a href="#" id="changePassword">Şifre Değiştir</a>
+                        <a href="#" id="businessSettings">İşletme Ayarları</a>
+                        <a href="#" id="logoutLink">Çıkış</a>
+                    </div>
+                </div>
+                <a href="login.html" class="btn btn-primary" id="loginButton">Giriş</a>
+            </div>
+            
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Banner Section -->
+    <section class="banner">
+        <div class="container">
+            <div class="banner-content">
+                <h2>Kaliteli İkinci El Ürünler</h2>
+                <p class="banner-description">Sıfır ve ikinci el kombi, petek ve beyaz eşyaları değerinde alım-satım yapıyoruz.</p>
+                <div class="banner-buttons">
+                    <a href="tel:+905353418567" class="btn btn-primary">📞 Hemen Ara</a>
+                    <a href="https://wa.me/905353418567" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+                </div>
+            </div>
+            <div class="banner-images" style="background: url('image/banner-bg.png') center/cover no-repeat, linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(46,134,171,0.18); padding: 16px; display: flex; justify-content: center; align-items: center;">
+                <img src="image/senkron1.png" alt="Banner" class="banner-img" id="syncBannerImg" style="border-radius: 16px; border: 3px solid #2E86AB; box-shadow: 0 4px 24px rgba(46,134,171,0.15);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Ürün Kategorilerimiz</h2>
+            <div class="category-grid">
+                <a href="kombiler.html" class="category-card">
+                    <div class="category-icon">
+                        <img src="image/kombi.png" alt="Kombi" style="width: 80px; height: 80px; border-radius: 10px; object-fit: cover;">
+                    </div>
+                    <h3>Kombiler</h3>
+                    <p>Sıfır ve ikinci el kombi modelleri</p>
+                    <span class="arrow">→</span>
+                </a>
+                
+                <a href="petekler.html" class="category-card">
+                    <div class="category-icon">
+                        <img src="image/petek.png" alt="Petek" style="width: 80px; height: 80px; border-radius: 10px; object-fit: cover;">
+                    </div>
+                    <h3>Petekler</h3>
+                    <p>Her boyutta petek çeşitleri</p>
+                    <span class="arrow">→</span>
+                </a>
+                
+                <a href="beyaz-esya.html" class="category-card">
+                    <div class="category-icon">
+                        <img src="image/beyazesya.png" alt="Beyaz Eşya" style="width: 80px; height: 80px; border-radius: 10px; object-fit: cover;">
+                    </div>
+                    <h3>Beyaz Eşya</h3>
+                    <p>Kaliteli beyaz eşya ürünleri</p>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Öne Çıkan Ürünlerimiz</h2>
+            <div id="featuredProductsGrid" class="featured-products-grid">
+                <!-- Ürünler buraya dinamik olarak yüklenecek -->
+            </div>
+            <div class="text-center" style="margin-top: 30px;">
+                <a href="urunler.html" class="btn btn-primary">Tüm Ürünleri Gör</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2>Hemen İletişime Geçin</h2>
+            <p>Ürünlerimiz hakkında bilgi almak için bizi arayın</p>
+            <div class="contact-buttons">
+                <a href="tel:+905353418567" class="btn btn-primary">📞 +90 535 341 85 67</a>
+                <a href="https://wa.me/905353418567" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">💬 WhatsApp Mesaj</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Birer İkinci El</h3>
+                    <p>Darcan Sok., Cumhuriyet Mah., Lüleburgaz, Kırklareli</p>
+                    <p>  +90 535 341 85 67</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Kategoriler</h4>
+                    <a href="kombiler.html">Kombiler</a>
+                    <a href="petekler.html">Petekler</a>
+                    <a href="beyaz-esya.html">Beyaz Eşya</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Birer İkinci El - Sahibi: Ramazan Birer</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Profil Düzenleme Modal -->
+    <div id="profileModal" class="settings-modal">
+        <div class="settings-modal-content">
+            <div class="settings-modal-header">
+                <img src="image/logo1.png" alt="Logo" class="modal-logo">
+                <h2>Profil Düzenle</h2>
+                <button class="close-settings" id="closeProfile">&times;</button>
+            </div>
+            <form id="profileForm" class="settings-form">
+                <div class="form-group">
+                    <label for="fullname">Ad Soyad</label>
+                    <input type="text" id="fullname" name="fullname" value="Ramazan Birer" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefon</label>
+                    <input type="tel" id="phone" name="phone" value="+90 535 341 85 67" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-posta</label>
+                    <input type="email" id="email" name="email" placeholder="ornek@email.com">
+                </div>
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Şifre Değiştirme Modal -->
+    <div id="passwordModal" class="settings-modal">
+        <div class="settings-modal-content">
+            <div class="settings-modal-header">
+                <img src="image/logo1.png" alt="Logo" class="modal-logo">
+                <h2>Şifre Değiştir</h2>
+                <button class="close-settings" id="closePassword">&times;</button>
+            </div>
+            <form id="passwordForm" class="settings-form">
+                <div class="form-group">
+                    <label for="current_password">Mevcut Şifre</label>
+                    <input type="password" id="current_password" name="current_password" required>
+                </div>
+                <div class="form-group">
+                    <label for="new_password">Yeni Şifre</label>
+                    <input type="password" id="new_password" name="new_password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">Yeni Şifre (Tekrar)</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Şifreyi Değiştir</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- İşletme Ayarları Modal -->
+    <div id="businessModal" class="settings-modal">
+        <div class="settings-modal-content">
+            <div class="settings-modal-header">
+                <img src="image/logo1.png" alt="Logo" class="modal-logo">
+                <h2>İşletme Ayarları</h2>
+                <button class="close-settings" id="closeBusiness">&times;</button>
+            </div>
+            <form id="businessForm" class="settings-form">
+                <div class="form-group">
+                    <label for="business_name">İşletme Adı</label>
+                    <input type="text" id="business_name" name="business_name" value="Birer İkinci El" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Adres</label>
+                    <textarea id="address" name="address" rows="3" required>Darcan Sok., Cumhuriyet Mah., Lüleburgaz, Kırklareli</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp Numarası</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" value="+90 535 341 85 67" required>
+                </div>
+                <div class="form-group">
+                    <label for="facebook">Facebook Linki</label>
+                    <input type="url" id="facebook" name="facebook" placeholder="https://facebook.com/...">
+                </div>
+                <button type="submit" class="btn btn-primary"> Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
